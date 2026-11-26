@@ -1,25 +1,27 @@
-# STATO — Un passo (17/11/2026)
+# STATO — Un passo (26/11/2026)
 
 ## Fatto
-- Niente più APK: la parte Android (android/, www/, dist/ con APK 1.8, scripts/, Capacitor, native.js) è in
-  `C:\Users\df\Dev\GitHub\web app\_archivio\un-passo-android-2026-11-17.zip`. Keystore in C:\Users\df\Android intatto.
-- Web app iPhone: `avvisi.js` (piano degli avvisi → PUT al worker, testi in IndexedDB `unpasso-avvisi`),
-  `sw.js` (push → showNotification sempre; pushsubscriptionchange; cache `un-passo-v11`),
-  Altro → Promemoria (attiva/disattiva/prova), `site.webmanifest`, icone e splash chiare/scure,
-  `black-translucent` + fascia scura `#statusband`. CNAME `unpasso.070293.xyz`, `.nojekyll`, `git init` (nessun commit).
-- Worker `C:\Users\df\Dev\GitHub\web app\avvisi-unpasso.070293.xyz`: Durable Object `Iscrizione` con allarme,
-  payload cifrato aes128gcm `{id,t}`, chiavi VAPID nuove (privata in `.dev.vars`), `workers_dev = false`.
-  Test 26/26, `wrangler deploy --dry-run` ok. `git init`, nessun commit.
-- Revisione finale fatta; corretti: doppio invio e PUT perso in `alarm()`, chiave VAPID cambiata in `enable()`.
+- Web app iPhone online su https://unpasso.070293.xyz (repo pubblico github.com/dilfal/unpasso, Pages da main/root).
+  Per gh/push: `GH_TOKEN=$(gh auth token -u dilfal)`. Worker avvisi `..\avvisi-unpasso.070293.xyz` online.
+  Wrangler: `env -u CLOUDFLARE_API_TOKEN -u CLOUDFLARE_ACCOUNT_ID npx wrangler ...` (login OAuth).
+- Timer stile «Disco» (commit c471ee3, pubblicato).
+- **Scheda Impara** (scritta, rivista, NON ancora committata né pubblicata): `impara.js` + `lezioni-1..4.js`
+  (60 lezioni, 8 moduli, scaletta e fonti in `SCALETTA_IMPARA.md`), schermate `impara`, `impara/biblioteca`,
+  `impara/lezione`; tab iniziale Impara; stato `S.impara` (lette, esiti, utili, ripasso a +3/+10/+30 giorni, ora del
+  promemoria). `avvisi.js`: avviso `lez<AAAAMMGG>` per 14 giorni, saltati i giorni letti. `timer.js`: parcheggio
+  delle distrazioni (`S.parked`, `P.timer.parkCheck/parkSheet`). Tolta la vecchia Altro > Schede (18 schede
+  assorbite nelle lezioni, tabella in fondo alla scaletta). Cache sw `un-passo-v13`. CONTRATTO.md aggiornato.
+- Revisione finale del 26/11: nessun difetto; corrette due note (guardia su `S.impara.rip[n]` non oggetto in
+  `imp_ripok`, tolte le regole CSS `.schede` inutili).
 
-## Da fare (serve l'utente)
-1. 070293.xyz nell'account Cloudflare; `npx wrangler login`; nel worker `npx wrangler secret put VAPID_PRIVATA`, poi `npx wrangler deploy`.
-   Primo deploy = prima verifica vera della classe DO semplice con `new_sqlite_classes` (dubbio aperto).
-2. Repository GitHub per l'app (commit + push solo col sì dell'utente), Pages da `main` / root,
-   DNS Cloudflare CNAME `unpasso` → `<utente>.github.io` (solo DNS).
-3. Su iPhone: Safari → unpasso.070293.xyz → Aggiungi alla Home → Altro → Promemoria → Attiva → Avviso di prova.
-   Dati dell'APK: «Salva backup» nell'APK, «Ripristina» nella web app.
+## Prossimo passo
+1. Col sì dell'utente: commit dei file (escluso `71n0EUBhHZL.jpg`) e push su main → pubblicazione Pages.
+2. Su iPhone: aprire Impara, leggere una lezione, impostare l'ora del promemoria, provare il parcheggio nel timer.
+3. Ancora da provare su iPhone: promemoria (Attiva → Avviso di prova) e stile Disco.
 
 ## Dubbi aperti
-- iOS potrebbe rifiutare `subscribe()` senza tocco in `recover()`: in quel caso compare l'invito a riattivare.
-- Push con 429/5xx dal servizio push: persa senza nuovo tentativo (scelta, per evitare duplicati).
+- In pausa il testo «Alzati, bevi…» sta sotto «Finisce alle», fuori dal gruppo centrato (estetico).
+- iOS potrebbe rifiutare `subscribe()` senza tocco in `recover()`: compare l'invito a riattivare.
+- Push con 429/5xx dal servizio push: persa senza nuovo tentativo (scelta).
+- Due funzioni HHMM diverse (`altro.js:21` più permissiva, `impara.js:25`): innocuo, `setOra` rivalida.
+- Lezioni 44 (respiro, fonte debole) e 46-47 (farmaci: solo informazione, nessuna dose): da rileggere se serve.

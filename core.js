@@ -42,7 +42,7 @@
     return base;
   }
   P.S = load();
-  P.ui = { tab: 'oggi', view: null, params: {} };
+  P.ui = { tab: 'impara', view: null, params: {} };
   let saveFailed = false;
   P.save = function () {
     try { localStorage.setItem(KEY, JSON.stringify(P.S)); }
@@ -67,6 +67,7 @@
 
   /* ---------- navigazione e render ---------- */
   const TABS = [
+    { id: 'impara', label: 'Impara', svg: '<path d="M12 6.5C10 5 7 4.6 4 5.2v12.6c3-.6 6-.2 8 1.3 2-1.5 5-1.9 8-1.3V5.2c-3-.6-6-.2-8 1.3z"/><path d="M12 6.5v12.6"/>' },
     { id: 'oggi', label: 'Oggi', svg: '<circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/>' },
     { id: 'inizia', label: 'Inizia', svg: '<path d="M7 5l12 7-12 7z"/>' },
     { id: 'aiuto', label: 'Bloccata', svg: '<path d="M12 3v11"/><circle cx="12" cy="19" r="1.4"/><path d="M5 8l-1.5-1.5M19 8l1.5-1.5"/>' },

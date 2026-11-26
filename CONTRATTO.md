@@ -1,6 +1,6 @@
 # Contratto dei moduli: app «Un passo» (PWA ADHD, italiano, iPhone)
 
-Cartella: `C:\Users\df\Dev\GitHub\web app\ADHD`. JS vanilla, nessuna libreria, nessun CDN, tutto offline. Stili già in `styles.css` (leggilo: classi `.btn .btn.soft .btn.ghost .btn.sm .btn.block .chip[aria-pressed] .seg .list .task .check .prio.A .group .hint .opt .stack .cluster .addrow .dots i.on .stepper .big-q .sheet .scrim .banner .row2 .menu .thought .tag .schede .toast`, variabili `--sea --saffron --foam --ink --ink2 --line --paper --surface --wine`). Se ti serve una classe nuova, aggiungila in fondo a `styles.css` con un commento col nome del tuo modulo (non toccare il resto).
+Cartella: `C:\Users\df\Dev\GitHub\web app\ADHD`. JS vanilla, nessuna libreria, nessun CDN, tutto offline. Stili già in `styles.css` (leggilo: classi `.btn .btn.soft .btn.ghost .btn.sm .btn.block .chip[aria-pressed] .seg .list .task .check .prio.A .group .hint .opt .stack .cluster .addrow .dots i.on .stepper .big-q .sheet .scrim .banner .row2 .menu .thought .tag .toast`, variabili `--sea --saffron --foam --ink --ink2 --line --paper --surface --wine`). Se ti serve una classe nuova, aggiungila in fondo a `styles.css` con un commento col nome del tuo modulo (non toccare il resto).
 
 Tono: italiano, dai del tu, femminile dove serve (la paziente è una donna adulta, laureata in medicina, lavora). Calmo, sobrio, mai colpevolizzante, frasi brevi, frasi in minuscolo dopo il punto (sentence case), niente MAIUSCOLO per etichette, niente emoji, niente «→» sui bottoni. Le idee vengono dai libri CBT di Safren (Mastering Your Adult ADHD) e Ramsay (Rethinking Adult ADHD; Adult ADHD and Anxiety Workbook): usa parole tue, mai copiare.
 
@@ -55,12 +55,15 @@ Priorità: A = importante (massimo 3 per giorno), B = utile, C = se avanza.
 - `inizia.js`: schermata `inizia` (percorso guidato di pianificazione di un compito).
 - `timer.js`: overlay timer a schermo intero + `P.startSession`.
 - `aiuto.js`: schermata `aiuto` (pulsante «Sono bloccata», respiro, ripartenza).
-- `altro.js`: schermate `altro`, `altro/pensieri`, `altro/fatto`, `altro/checkin`, `altro/schede`, `altro/impostazioni`, `altro/visita` (riepilogo e backup).
+- `altro.js`: schermate `altro`, `altro/pensieri`, `altro/fatto`, `altro/checkin`, `altro/impostazioni`, `altro/visita` (riepilogo e backup).
 - `agenda.js`: appuntamenti (`S.events`) e compiti ripetuti (`task.repeat`, `task.next`, `task.rday`). Prefisso `age_`. Esporta `P.agenda.{todayHtml, upcomingHtml, tomorrowHtml, openNew, occurrences, repeatBlock, onTaskDone, onTaskReopen}`; `oggi.js` li usa se esistono.
 - `sistemi.js`: schermate `altro/posta` (centro di smistamento, regole, giorni fissi, smistamento guidato OHIO) e `altro/cose` (posto delle cose, «prima di uscire»). Prefisso `sis_`. Esporta `P.sistemi.{todayHtml, openSort, openLeaving}` e `P.mailCfg()`.
 - `emozioni.js`: nodi emotivi della schermata «Bloccata» (`uff`, `worry`, `forget`, `avoid`, `buy`, `cards`) e carte di coping (`S.cards`). Prefisso `emo_`. `aiuto.js` gli cede il rendering via `P.emozioni.owns/render`.
 - `motivazione.js`: schermata `altro/motivazione` (motivi e premi piccoli), campo `task.why`, e i riquadri nel timer (perché e traguardo prima di partire, premio alla fine). Prefisso `mot_`. Esporta `P.motivazione.{readyHtml, rewardHtml, whyField}`.
 - `progressi.js`: schermata `altro/progressi` (barre delle cose portate a termine nelle ultime 8 settimane, dettaglio, pensieri, check-in). Nessun campo nuovo: legge `wins`, `slips`, `thoughts`, `checkins`, `cards`. Esporta `P.progressi.weekCounts(n)`.
+- `impara.js` + `lezioni-1.js`…`lezioni-4.js`: scheda Impara (60 lezioni, 8 moduli; schermate `impara`, `impara/biblioteca`, `impara/lezione`). Prefisso `imp_`. Le lezioni sono dati: `(P.lezioni = P.lezioni || []).push({n, modulo, id, titolo, idea, perche, prova:{testo, strumento}, approfondimento:[], fonte, ripasso:{domanda, risposta}})`. Ordine degli script: core, lezioni-1..4, impara, poi gli altri. Esporta `P.impara.{state, plan, setOra, tools}`. Sostituisce la vecchia Altro > Schede.
+- Stato opzionale `S.impara = {cur, letta:{n:'YYYY-MM-DD'}, esito:{n:'si'|'unpo'|'no'|'non'}, utile:{n:true}, rip:{n:{step:0-3, next}}, ora:'HH:MM'|null, ultimoRip, rd:{date,n}, rdVisti:[n]}` (descritto in testa a `impara.js`; creato alla prima lettura). `ora` è il promemoria della lezione: `avvisi.js` aggiunge un avviso `lez<AAAAMMGG>` al giorno per 14 giorni (nessuno nei giorni già letti), il tocco apre Impara (`go: 'impara'`).
+- Parcheggio delle distrazioni (`timer.js`, nessun campo nuovo): note in `S.parked` durante un blocco work/quick; i non risolti compaiono nel foglio «Pensieri parcheggiati» (`P.timer.parkCheck`, chiamato da Oggi e Impara; `P.timer.parkSheet`) a blocco interrotto e alla prima apertura dell'app.
 - `avvisi.js`: promemoria con le Web Push (piano al worker, testi in IndexedDB, tocco sulla notifica). Esporta `P.rem.{status, refresh, enable, disable, test, sync}`.
 - `sw.js` (cache e push), `site.webmanifest`, `icons/`.
 
@@ -72,6 +75,6 @@ Esportazioni tra moduli (dichiarate):
 - `timer.js` esporta `P.startSession(opts)` con opts `{kind:'work'|'break'|'measure'|'quick', taskId?, title?, minutes?, first?, barriers?, steps?, skipReady?:bool}`; se `kind:'work'|'quick'` e `!skipReady` mostra prima la schermata «pronta» (primo gesto, ostacoli previsti, scelta durata) poi «Parto».
 - `aiuto.js` esporta `P.aiuto.startSlip()`.
 - `altro.js` esporta `P.altro.openThought(initial?)` (apre il registro dei pensieri, `initial={situation?,thought?}`).
-- `core.js` (tab bar): Oggi, Inizia, Bloccata (id tab `aiuto`), Altro.
+- `core.js` (tab bar): Impara (scheda iniziale), Oggi, Inizia, Bloccata (id tab `aiuto`), Altro.
 
 Qualità minima: tocchi ≥44px, input a 16px (già in CSS), `aria-label` sui bottoni solo icona, nessun `alert()`/`confirm()` (usa `P.sheet` con due bottoni), nessun errore in console, nessun uso di API non supportate da Safari iOS 16.4 (niente `structuredClone` va bene, ma niente `Array.prototype.findLast`, niente `:has` essenziale). Usa `Date.now()` per i tempi (mai contatori). Testa con `node --check <file>`.
