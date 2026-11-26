@@ -6,7 +6,7 @@
    - schermo acceso durante il timer: lo fa timer.js (Screen Wake Lock), qui non serve altro;
    - toccare una notifica porta l'app nel punto giusto (messaggio dal service worker oppure parametri go e taskId nell'indirizzo).
    Esporta P.rem: {status, refresh(), enable(), disable(), test(), sync()}.
-   Id degli avvisi: timer, prova, mattina, sera, settimana (check-in), posta, farmaco0..3,
+   Id degli avvisi: lez<AAAAMMGG> (lezione di Impara), timer, prova, mattina, sera, settimana (check-in), posta, farmaco0..3,
    c<hash> (compito: FNV-1a dell'id del compito, base 36), a<hash> (appuntamento: FNV-1a di id evento + data dell'occorrenza).
    IndexedDB unpasso-avvisi (versione 2): store testi (chiave id) e store meta ({k, v}: chiave VAPID e ultimo piano, letti da sw.js). */
 (function () {
@@ -240,6 +240,19 @@
         }
       });
     }
+    // Promemoria della lezione (Impara): un avviso al giorno per i prossimi 14 giorni, solo nei giorni con lezione ancora da leggere.
+    const im = P.impara && P.S && P.S.impara;
+    if (im && hm(im.ora)) {
+      const tm = hm(im.ora);
+      P.impara.plan(14).forEach(function (d) {
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d.date);
+        if (!m) return;
+        const at = new Date(+m[1], +m[2] - 1, +m[3], tm.hour, tm.minute, 0, 0).getTime();
+        if (at <= now + 5000) return;
+        out.push(note({ id: 'lez' + d.date.replace(/-/g, ''), tipo: 'una', quando: at }, 'Impara',
+          d.title ? 'La lezione di oggi: ' + d.title : 'C’è una nuova lezione in Impara', 'impara'));
+      });
+    }
     return out;
   }
 
@@ -442,7 +455,8 @@
         const t = (P.S.tasks || []).find(function (q) { return q.id === x.taskId && !q.done; });
         if (t && !P.S.session && P.startSession) P.startSession({ kind: 'work', taskId: t.id });
         else if (!P.S.session) P.go('oggi');
-      } else if (x.go === 'oggi') { if (!P.S.session) P.go('oggi'); }
+      } else if (x.go === 'impara') { if (!P.S.session) P.go('impara'); }
+      else if (x.go === 'oggi') { if (!P.S.session) P.go('oggi'); }
       else if (x.go === 'review') { if (!P.S.session) { P.go('oggi'); if (P.actions.oggi_review) P.actions.oggi_review(); } }
       else if (x.go === 'checkin') { if (!P.S.session) P.go('altro', 'checkin'); }
       else if (x.go === 'posta') { if (!P.S.session) { P.go('altro', 'posta'); if (P.sistemi) P.sistemi.openSort(); } }

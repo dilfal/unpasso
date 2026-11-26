@@ -1,5 +1,5 @@
 /* Un passo: modulo «altro».
-   Schermate: altro, altro/pensieri, altro/fatto, altro/checkin, altro/schede, altro/impostazioni, altro/visita.
+   Schermate: altro, altro/pensieri, altro/fatto, altro/checkin, altro/impostazioni, altro/visita.
    Esporta P.altro.openThought(initial). Prefisso azioni e input: alt_.
    Campi opzionali usati su P.S: nessuno nuovo (solo quelli dello schema del contratto). */
 (function(){
@@ -94,7 +94,6 @@ P.screens['altro'] = {
       ['motivazione', 'Motivazione e premi', 'I tuoi motivi e i piccoli premi'],
       ['posta', 'Posta e carte', 'Un posto, momenti fissi, un pezzo alla volta'],
       ['cose', 'Il posto delle cose', 'Chiavi, portafoglio, telefono: sempre lì'],
-      ['schede', 'Schede', 'Brevi note di approfondimento'],
       ['impostazioni', 'Impostazioni', 'Soglia di attenzione, pause, suono, tema'],
       ['visita', 'Per la visita e backup', 'Riepilogo da portare al terapeuta, copia dei dati']
     ];
@@ -422,129 +421,6 @@ P.actions.alt_ci_save = () => {
   P.render();
 };
 
-/* ---------- schede ---------- */
-const SCHEDE = [
-  ['L’ADHD adulto non è pigrizia',
-    ['Nell’adulto l’ADHD si comprende meglio come un disturbo dell’autoregolazione: la difficoltà non è sapere cosa fare, ma guidare in modo stabile il comportamento verso un obiettivo, soprattutto quando manca un’urgenza esterna.',
-     'Sono coinvolte funzioni esecutive come memoria di lavoro, inibizione, gestione del tempo e regolazione emotiva, con una forte variabilità da un momento all’altro.',
-     'Non dipende da scarsa intelligenza né da mancanza di volontà: molte persone brillanti compensano per anni a costo di molta fatica.',
-     'Per questo la resa è incostante: alta su ciò che interessa o scade oggi, bassa su ciò che è importante ma senza scadenza.',
-     'Ne segue che aiutano le strutture esterne (promemoria, scadenze, passi piccoli) più dello «sforzarsi di più». Le spiegazioni in termini di colpa o di carattere non aiutano e tendono a peggiorare l’umore.'],
-    'Fonte: Ramsay, Rethinking Adult ADHD (impostazione generale del libro)'],
-  ['Intenzione non è azione',
-    ['Sapere cosa fare e farlo sono due processi distinti, e nell’ADHD il passaggio dall’uno all’altro è il punto fragile.',
-     'L’intenzione vive nella testa, mentre l’azione richiede un segnale giusto, nel momento e nel luogo giusti.',
-     'Per questo funzionano le intenzioni di implementazione: «quando succede X, faccio Y», con un primo gesto minuscolo, un posto e un orario.',
-     'Il piano non serve a motivarti, serve a togliere una decisione alla te del futuro, che avrà meno energia.',
-     'Se il compito non parte, spesso il primo passo era ancora troppo grande o troppo vago: riducilo finché quasi ti fa sorridere.'],
-    'Fonte: Safren et al., Mastering Your Adult ADHD, cap. 4 (organizzare e pianificare)'],
-  ['Perché il piano perfetto non basta',
-    ['Di solito si pianifica per la giornata migliore: energia piena, nessun imprevisto, concentrazione ideale. La vita reale ha giornate medie e giornate storte.',
-     'Un piano che regge solo nel caso migliore crolla al primo intoppo, e il crollo viene letto come un fallimento personale.',
-     'Meglio un piano con dei margini: meno compiti, tempi più larghi, uno spazio cuscinetto per gli imprevisti e al massimo tre priorità.',
-     'Prevedere gli ostacoli con un «se succede questo, allora faccio quest’altro» rende il piano elastico.',
-     'Un piano riuscito a metà e adattato vale più di uno perfetto e abbandonato.'],
-    'Fonte: Safren et al., Mastering Your Adult ADHD, cap. 4 (organizzare e pianificare) e cap. 14 (ricadute)'],
-  ['La soglia di attenzione e i blocchi calibrati',
-    ['Ognuno ha un tempo oltre il quale l’attenzione cala. Nell’ADHD spesso è più breve, e superarlo non è questione di impegno.',
-     'Conviene misurarla (l’app può farlo) e lavorare per blocchi un po’ più brevi della soglia, con la pausa programmata prima del calo e non dopo.',
-     'Le pause funzionano se sono brevi e definite e se l’attività è di quelle che non risucchiano: alzarsi, bere, camminare, più che il telefono.',
-     'Un timer visibile rende il tempo concreto, perché il «tra poco» si percepisce male.',
-     'Col tempo la soglia può allungarsi gradualmente, ma si parte da quella reale, non da quella desiderata.'],
-    'Fonte: Safren et al., Mastering Your Adult ADHD, cap. 8 (attenzione e distraibilità)'],
-  ['Le distrazioni che sembrano urgenti',
-    ['Mentre lavori ti viene in mente una mail, una telefonata, una ricerca: sembra urgente perché la mente ADHD è attratta da ciò che è nuovo o immediato.',
-     'Seguire l’impulso interrompe il compito, e tornare indietro costa più di quanto sembri.',
-     'Un’alternativa è parcheggiare il pensiero in una riga, su un foglio o nell’app, e decidere alla pausa che farne.',
-     'Aiuta anche togliere i richiami dall’ambiente: notifiche spente, telefono fuori vista, una sola scheda aperta.',
-     'Prima di cedere chiediti: se aspetta venti minuti, cambia qualcosa? Quasi sempre no.'],
-    'Fonte: Safren et al., Mastering Your Adult ADHD, cap. 8 (attenzione e distraibilità) e cap. 9 (ambiente)'],
-  ['Procrastinare e il fastidio («uff»)',
-    ['Spesso rimandare non è disorganizzazione ma evitamento di un fastidio: noia, incertezza, paura di sbagliare.',
-     'Il momento in cui pensi «uff» è il punto critico: se lo segui, il sollievo immediato rinforza l’evitamento e la volta dopo sarà più difficile.',
-     'Si può riconoscere quel «uff» come un’informazione e rispondere con un passo piccolissimo, di pochi minuti, dichiarando che serve solo ad avviarsi.',
-     'Quasi sempre la parte più dura è l’inizio, non il compito. Frasi come «devo sentirmi pronta» o «lo faccio meglio domani» sono giustificazioni da riconoscere.',
-     'Dopo il passo, una piccola ricompensa chiude il cerchio e rende più probabile la volta successiva.'],
-    'Fonte: Safren et al., Mastering Your Adult ADHD, cap. 13 (procrastinazione) e cap. 10-12 (pensiero adattivo)'],
-  ['Previsioni ottimistiche dei tempi',
-    ['Tutti tendiamo a sottostimare quanto durerà un compito, e nell’ADHD la distorsione è più marcata, anche perché la percezione del tempo è meno precisa.',
-     'Il rimedio è empirico: annota quanto ci metti davvero e usa quel dato, con un margine (spesso circa metà in più).',
-     'Spezzare il compito in passi piccoli rende la stima più affidabile.',
-     'Ricorda di contare anche l’avvio, le transizioni e le interruzioni, che di solito non entrano nel conto.',
-     'Con qualche settimana di dati la tua agenda diventa realistica e meno frustrante.'],
-    'Fonte: Safren et al., Mastering Your Adult ADHD, cap. 4 (organizzare e pianificare)'],
-  ['Ansia e ADHD che si alimentano',
-    ['L’ansia è frequente insieme all’ADHD e le due condizioni si rinforzano a vicenda.',
-     'I ritardi e gli errori generano preoccupazione; la preoccupazione consuma memoria di lavoro e attenzione, peggiora la resa e porta a evitare, e l’evitamento allunga il circolo.',
-     'Il registro dei pensieri serve a rallentare la catena: separare situazione, pensiero ed emozione e cercare una lettura più equilibrata.',
-     'Contano anche il corpo e la routine: respiro lento, movimento e sonno regolare abbassano il livello di base.',
-     'Distinguere ciò che è controllabile da ciò che non lo è riduce la ruminazione. Se ansia o umore peggiorano in modo significativo, vale la pena parlarne con chi ti segue.'],
-    'Fonte: Ramsay, Rethinking Adult ADHD, cap. Cognitive interventions in action; Safren et al., Mastering Your Adult ADHD, cap. 10-12 (pensiero adattivo)'],
-  ['Scivolare non è fallire',
-    ['Ricadute e giornate a vuoto fanno parte del percorso e non ne segnano la fine.',
-     'Il rischio maggiore non è lo scivolone ma il pensiero «ho rovinato tutto», che porta a mollare del tutto (l’effetto «tanto ormai»).',
-     'Una mossa utile: riconosci cosa è successo senza giudicare, individua cosa lo ha favorito e scegli il passo più piccolo per riprendere oggi.',
-     'Le ricadute sono dati: mostrano quale strategia non reggeva e va semplificata.',
-     'Valuta il percorso su settimane, non sul singolo giorno: conta più ripartire che non cadere mai.'],
-    'Fonte: Safren et al., Mastering Your Adult ADHD, cap. 14 (ricadute)'],
-  ['Calendario e lista: la base di tutto',
-    ['Per Safren calendario e lista dei compiti sono il fondamento dell’organizzazione: necessari, anche se da soli non bastano, come mangiare lo è per stare bene.',
-     'Regole semplici: ogni appuntamento va sul calendario, ogni compito sulla lista, e i bigliettini sparsi si copiano lì e si buttano, perché i fogli sparsi si perdono.',
-     'La lista si guarda ogni giorno e si aggiorna: ciò che non hai finito passa al giorno dopo.',
-     'Non cercare il sistema perfetto, è una trappola che porta a non averne nessuno: scegline uno semplice e tienilo almeno tre mesi, il tempo di farlo diventare un’abitudine.'],
-    'Fonte: Safren et al., Mastering Your Adult ADHD, cap. 4 (organizzare e pianificare)'],
-  ['Un tocco solo: posta, carte e oggetti',
-    ['Posta e carte si accumulano perché non si decide subito che farne. Il metodo «un tocco solo» (OHIO: Only Handle It Once) dice di decidere nel momento in cui il foglio è in mano: farlo, archiviarlo o buttarlo.',
-     'Non esiste una categoria «decido dopo»: è lì che nascono le pile.',
-     'Serve un solo posto dove arriva la posta e due o tre momenti fissi a settimana per svuotarlo, scritti sul calendario.',
-     'Se è troppo, spezza il lavoro: venti minuti, oppure i primi venti fogli. Fermarsi al traguardo è già un risultato.',
-     'Anche per chiavi, portafoglio e telefono vale un posto preciso, dove li rimetti sempre.'],
-    'Fonte: Safren et al., Mastering Your Adult ADHD, cap. 7 (sistemi organizzativi) e cap. 9 (oggetti importanti)'],
-  ['L’incertezza e i «e se»',
-    ['L’ADHD rende i piani incerti: non sai se avrai energia, se ce la farai, se qualcosa si metterà in mezzo. L’incertezza è uno dei motori dell’ansia, perché ogni «e se» ne chiama un altro.',
-     'Rassicurarti con le parole spesso non basta: dopo il «andrà bene» arriva un nuovo «e se». Non serve eliminare l’incertezza, che non si può: serve imparare a starci.',
-     'Una domanda utile: c’è qualcosa, anche piccolissima, che posso fare adesso? Se sì, quel passo scioglie parte del nodo. Se no, serve una frase che regga il «non lo so».'],
-    'Fonte: Ramsay, The Adult ADHD and Anxiety Workbook, cap. 1 (ADHD e ansia)'],
-  ['Evitare dà sollievo, ma si paga dopo',
-    ['Davanti a ciò che mette ansia, la risposta più comune è evitare. Il sollievo arriva subito, e proprio per questo l’evitamento si ripete: la mente impara che scappare funziona.',
-     'Il prezzo arriva più tardi, con lo stress, la fretta e il rimprovero a se stessi: «perché lo faccio sempre?». Non è pigrizia, è un modo di proteggersi.',
-     'Aiuta guardare la situazione in tre parti: che cosa penso, che cosa sento, che cosa posso fare. E chiudere con un piano «se… allora» legato a un momento preciso.'],
-    'Fonte: Ramsay, The Adult ADHD and Anxiety Workbook, cap. 1 e 3 (evitamento e cornice di coping)'],
-  ['Scrivere fuori dalla testa',
-    ['Tenere a mente qualcosa per non dimenticarla, ripassandola di continuo, occupa spazio mentale e toglie energia al resto, anche al sonno.',
-     'Il rimedio è semplice: scrivere ciò che vuoi ricordare in un posto che guardi davvero, calendario, lista o appunti. Appena è fuori dalla testa, la mente può lasciarlo andare.'],
-    'Fonte: Ramsay, The Adult ADHD and Anxiety Workbook, cap. 1 (ansia di dimenticare)'],
-  ['Prendere tempo prima di dire sì',
-    ['Con l’ADHD è facile dire sì d’impulso: la proposta è interessante, chi la fa è gentile, e la risposta parte prima di aver guardato gli impegni.',
-     'Si può imparare a prendere tempo con una frase pronta: «mi fa piacere che tu me l’abbia chiesto, ti rispondo domani». Una frase già scelta evita la pressione di rispondere subito.',
-     'Il tempo serve a controllare gli impegni che hai già e, se vuoi, a proporre altre condizioni, per esempio un’altra scadenza.'],
-    'Fonte: Ramsay, Rethinking Adult ADHD, cap. 4 (pensieri e impulsività)'],
-  ['Le carte di coping',
-    ['Una carta di coping è un promemoria scritto, su un cartoncino o sul telefono, con i pensieri e i gesti che ti aiutano in una situazione difficile.',
-     'Serve perché nel momento critico la memoria di lavoro è la prima a mancare e l’ansia ti fa tornare in mente solo pensieri ansiosi. Leggere è più facile che ricordare.',
-     'Le frasi migliori sono brevi: «definisco il primo passo», «noto la sensazione, non ci agisco», «mi prendo tempo per pensarci».'],
-    'Fonte: Ramsay, Rethinking Adult ADHD, cap. 4 (modificazione cognitiva)'],
-  ['Il perché e il piccolo premio',
-    ['Nell’ADHD è difficile muoversi per un compito quando la ricompensa non è immediata. Per questo la motivazione va sostenuta dall’esterno.',
-     'Un motivo scritto e visibile nel momento in cui parti pesa più di uno solo pensato.',
-     'Un traguardo che si vede aiuta, come «alle 16:30 ho finito il mio blocco»: ogni traguardo raggiunto è già un risultato.',
-     'Un premio piccolo e subito dopo rinforza il gesto più di uno lontano. E il piacere di aver concluso qualcosa, anche di piccolo, è spesso sottovalutato: notalo.'],
-    'Fonte: Ramsay, Rethinking Adult ADHD, cap. 5 (procrastinazione e motivazione)'],
-  ['Parlarsi come a un’amica',
-    ['Molte persone con ADHD sanno dare ottimi consigli agli altri e sono durissime con se stesse davanti agli stessi errori.',
-     'Un trucco semplice è parlarti con un po’ di distanza, in seconda o terza persona, magari col tuo nome: «è successo, ripartiamo da un passo piccolo».',
-     'Notare i piccoli avanzamenti, senza aspettare il traguardo, è parte del lavoro: aiuta a ripartire dopo gli scivoloni.'],
-    'Fonte: Ramsay, The Adult ADHD and Anxiety Workbook, cap. 5 e 9 (autocompassione e progressi graduali)']
-];
-P.screens['altro/schede'] = {
-  render(){
-    return head('Schede', 'Idee di base, in breve. Tocca un titolo per aprirla.') +
-      '<div class="schede">' + SCHEDE.map(s =>
-        '<details><summary>' + esc(s[0]) + '</summary><p>' + s[1].map(esc).join(' ') + '</p><p class="ref">' + esc(s[2]) + '</p></details>'
-      ).join('') + '</div>';
-  }
-};
-
 /* ---------- impostazioni ---------- */
 P.screens['altro/impostazioni'] = {
   render(){
@@ -566,6 +442,7 @@ P.screens['altro/impostazioni'] = {
     if(s.meds) h += '<p class="muted small" style="margin:12px 0 4px">Dosi a settimana</p>' + stepper('alt_mpw', s.medsPerWeek, '');
     h += '</div>';
     h += remHtml();
+    h += lezHtml();
     return h;
   },
   after(){
@@ -573,6 +450,16 @@ P.screens['altro/impostazioni'] = {
     if(P.rem) P.rem.refresh().then(changed => { if(changed && P.ui.tab === 'altro' && P.ui.view === 'impostazioni') P.render(); }, () => {});
   }
 };
+function lezHtml(){
+  const o = P.impara ? P.impara.state() : null;
+  if(!o) return '';
+  const st = (P.rem && P.rem.status) || {};
+  const on = !!o.ora;
+  return '<div><h3>Promemoria della lezione</h3><p class="muted small">Un avviso al giorno, all’ora che scegli, con il titolo della lezione. Non arriva nei giorni in cui l’hai già letta.' +
+    (st.subscribed ? '' : ' Per riceverlo attiva prima i promemoria su questo iPhone, qui sopra.') + '</p>' +
+    seg('alt_lez_on', [['1', 'Sì'], ['0', 'No']], on ? '1' : '0') +
+    (on ? '<div style="margin-top:10px"><label class="f" for="lez-ora">Ora</label><input id="lez-ora" type="time" data-i="alt_lez_time" value="' + esc(o.ora) + '"></div>' : '') + '</div>';
+}
 function remBlock(k, title, sub, r, extra){
   const on = !!r[k].on;
   return '<div><h3>' + esc(title) + '</h3><p class="muted small">' + esc(sub) + '</p>' +
@@ -627,6 +514,8 @@ P.actions.alt_rem_on = el => {
   if(k === 'plan') r.plan = v === '1'; else if(r[k]) r[k].on = v === '1';
   P.save(); P.render();
 };
+P.actions.alt_lez_on = el => { if(P.impara) P.impara.setOra(el.dataset.v === '1' ? '19:00' : null); P.render(); };
+P.inputs.alt_lez_time = el => { if(P.impara && HHMM.test(el.value)) P.impara.setOra(el.value); };
 P.inputs.alt_rem_time = el => { const r = rem(), k = el.dataset.k; if(r[k] && HHMM.test(el.value)){ r[k].time = el.value; P.save(); } };
 P.inputs.alt_rem_day = el => { rem().week.day = clamp(+el.value || 0, 0, 6); P.save(); };
 P.inputs.alt_rem_mtime = el => { const r = rem(), i = +el.dataset.n; if(HHMM.test(el.value) && i >= 0 && i < r.meds.times.length){ r.meds.times[i] = el.value; P.save(); } };

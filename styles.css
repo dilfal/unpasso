@@ -226,9 +226,6 @@ input:focus,textarea:focus,select:focus{border-color:var(--sea);outline:none;box
 .spark{width:100%;height:90px}
 .spark polyline{fill:none;stroke:var(--sea);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
 .spark circle{fill:var(--saffron);stroke:var(--sea);stroke-width:1.5}
-.schede details{border-bottom:1px solid var(--line);padding:8px 0}
-.schede summary{font-family:var(--serif);font-weight:600;font-size:1.15rem;cursor:pointer;min-height:44px;display:flex;align-items:center}
-.schede .ref{font-size:.82rem;color:var(--ink2)}
 .toast{position:fixed;left:50%;bottom:calc(var(--tab-h) + env(safe-area-inset-bottom) + 84px);transform:translateX(-50%);
   background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:14px;z-index:80;max-width:90vw;font-weight:600}
 
@@ -237,3 +234,17 @@ input:focus,textarea:focus,select:focus{border-color:var(--sea);outline:none;box
   body{background:#fff;color:#000;font-size:11pt}
   #app{padding:0;max-width:none}
 }
+
+/* impara.js: scheda Impara (lezioni, ripasso, biblioteca) */
+.imp-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.imp-title{font-size:1.9rem;overflow-wrap:anywhere}
+.imp-idea{font-family:var(--serif);font-size:1.2rem;line-height:1.4;margin:0}
+.imp-prova{border-left:4px solid var(--saffron)}
+.imp-prova p{margin:6px 0 10px}
+.imp-more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--sea-deep)}
+.imp-more p{margin:0 0 .8em}
+.imp-fonte{margin:0}
+.imp-q{font-family:var(--serif);font-size:1.15rem;line-height:1.35;margin:0 0 10px}
+.imp-a{background:var(--foam);border-radius:14px;padding:12px 14px;margin:0 0 12px}
+.imp-lock{color:var(--ink2);opacity:.6;background:transparent;border-style:dashed;cursor:default}
+@media (max-width:340px){ nav.tabs button{font-size:.72rem} }

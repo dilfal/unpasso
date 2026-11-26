@@ -280,7 +280,8 @@
       h += mode === 'oggi' ? renderToday(t0) : renderLista(t0);
       h += '<button class="fab" data-a="oggi_new">' + PLUS + 'Nuova cosa</button>';
       return h;
-    }
+    },
+    after() { if (P.timer && P.timer.parkCheck) P.timer.parkCheck(); }
   };
 
   /* ---------- Fogli: componenti comuni ---------- */

@@ -5,6 +5,8 @@
      howDone  bool  «Com'è andata?» già risposta
      moreDone bool  domanda «Continuo?» (kind quick) già risposta
      measured n     minuti segnati (kind measure)
+   Pensieri parcheggiati: S.parked ({id, text, ts, taskId, resolved}); a blocco interrotto o alla prima apertura di Oggi/Impara
+   i non risolti compaiono nel foglio «Pensieri parcheggiati» (azioni tm_pkq_*).
 */
 (function () {
   'use strict';
@@ -549,6 +551,43 @@
     afterParked();
   }
 
+  /* ---------- pensieri parcheggiati rimasti dopo un blocco (foglio, fuori dal timer) ---------- */
+  // Il parcheggio vive in S.parked (già nel contratto); qui si gestiscono i pensieri non risolti di un blocco chiuso male
+  // o interrotto: foglio «Pensieri parcheggiati» a fine blocco interrotto e alla prima apertura di Oggi o Impara.
+  let parkChecked = false;
+  function looseParked() { return S.parked.filter(function (p) { return p && !p.resolved; }); }
+  function parkSheetHtml(list) {
+    return '<h3>Pensieri parcheggiati</h3><p class="muted small">Li avevi messi da parte per non perdere il filo. Cosa ne facciamo?</p>' +
+      '<div class="stack">' + list.map(function (p) {
+        return '<div class="hint"><p style="margin:0 0 8px;font-weight:600;overflow-wrap:anywhere">' + esc(p.text) + '</p><div class="cluster">' +
+          '<button class="btn sm" data-a="tm_pkq_task" data-id="' + esc(p.id) + '">Diventa un compito</button>' +
+          '<button class="btn soft sm" data-a="tm_pkq_del" data-id="' + esc(p.id) + '" aria-label="Cancella: ' + esc(p.text) + '">Cancella</button></div></div>';
+      }).join('') + '</div>' +
+      '<div class="stack"><button class="btn ghost block" data-a="tm_pkq_all">Cancella tutte</button>' +
+      '<button class="btn soft block" data-a="tm_pkq_later">Ci penso dopo</button></div>';
+  }
+  function openParkSheet() {
+    const l = looseParked();
+    if (!l.length) { P.closeSheet(); return; }
+    P.sheet(parkSheetHtml(l));
+  }
+  function afterSheetPark() {
+    P.save();
+    if (looseParked().length) openParkSheet(); else P.closeSheet();
+    if (P.ui && P.ui.tab === 'oggi') P.render();
+  }
+  function dropPark(id) {
+    S.parked = S.parked.filter(function (x) { return x.id !== id; });
+    afterSheetPark();
+  }
+  // Chiamata da Oggi e Impara quando si aprono: una volta sola per avvio dell'app, mai durante un blocco.
+  function parkCheck() {
+    if (parkChecked || sess()) return;
+    if (document.getElementById('scrim')) return;
+    parkChecked = true;
+    if (looseParked().length) openParkSheet();
+  }
+
   const A = {
     tm_dur: function (el) {
       const s = sess();
@@ -589,7 +628,20 @@
     },
     tm_exit: function () { ui.confirmExit = true; render(); },
     tm_exitno: function () { ui.confirmExit = false; render(); },
-    tm_exityes: function () { close(); },
+    tm_exityes: function () {
+      // blocco interrotto: se c'erano pensieri parcheggiati si chiede subito cosa farne
+      const s = sess();
+      const n = s ? parkedOf(s).length : 0;
+      close();
+      if (n) openParkSheet();
+    },
+    tm_pkq_task: function (el) {
+      const p = S.parked.find(function (x) { return x.id === el.getAttribute('data-id'); });
+      if (p) { addTask({ title: p.text, prio: 'B', date: P.ymd() }); dropPark(p.id); P.toast('Aggiunto ai compiti di oggi.'); }
+    },
+    tm_pkq_del: function (el) { dropPark(el.getAttribute('data-id')); },
+    tm_pkq_all: function () { S.parked = S.parked.filter(function (x) { return x.resolved; }); afterSheetPark(); },
+    tm_pkq_later: function () { P.closeSheet(); },
     tm_close: function () { close(); },
     tm_pk_today: function (el) { resolvePark(el.getAttribute('data-id'), 'today'); },
     tm_pk_list: function (el) { resolvePark(el.getAttribute('data-id'), 'list'); },
@@ -710,7 +762,7 @@
   Object.keys(I).forEach(function (k) { P.inputs[k] = I[k]; });
 
   P.startSession = startSession;
-  P.timer = { resume: resume, close: close };
+  P.timer = { resume: resume, close: close, parkCheck: parkCheck, parkSheet: openParkSheet };
 
   ensure();
   if (!root) document.addEventListener('DOMContentLoaded', ensure, { once: true });
