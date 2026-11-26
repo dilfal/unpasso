@@ -1,6 +1,6 @@
 /* Un passo: service worker. Network-first con fallback sulla cache, più le Web Push dei promemoria.
    Ad ogni rilascio alza la versione di CACHE. */
-const CACHE = 'un-passo-v13';
+const CACHE = 'un-passo-v14';
 const PRECACHE = [
   '/',
   '/index.html',

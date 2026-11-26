@@ -243,6 +243,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--sea);outline:none;box
 .imp-prova p{margin:6px 0 10px}
 .imp-more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--sea-deep)}
 .imp-more p{margin:0 0 .8em}
+.imp-more h4{margin:14px 0 4px;font-size:1.02em;font-weight:600;color:var(--sea-deep)}
 .imp-fonte{margin:0}
 .imp-q{font-family:var(--serif);font-size:1.15rem;line-height:1.35;margin:0 0 10px}
 .imp-a{background:var(--foam);border-radius:14px;padding:12px 14px;margin:0 0 12px}
