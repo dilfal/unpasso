@@ -1,6 +1,6 @@
 /* impara.js: scheda «Impara», il percorso di 60 lezioni brevi (8 moduli). Prefisso azioni: imp_.
    Le lezioni stanno in lezioni-1.js ... lezioni-4.js: ognuno fa (P.lezioni = P.lezioni || []).push({ n, modulo, id, titolo, idea,
-   perche, prova:{testo, strumento}, approfondimento:[paragrafi], fonte, ripasso:{domanda, risposta} }, ...).
+   perche, prova:{testo, strumento}, approfondimento:[paragrafo | {h, p}], fonte, ripasso:{domanda, risposta} }, ...).
    Stato persistente opzionale (si crea alla prima lettura, mai nel DEF di core.js):
    S.impara = {
      cur: 1,                              // numero della lezione mostrata (1-60)
@@ -146,9 +146,12 @@
       h += '<div class="hint imp-prova"><b>Prova oggi</b><p>' + esc(prova.testo) + '</p>' +
         (tool ? btn('imp_tool', tool[0], 'soft block', ' data-v="' + esc(prova.strumento) + '"') : '') + '</div>';
     }
-    const ap = Array.isArray(l.approfondimento) ? l.approfondimento.filter(txt) : [];
+    const ap = Array.isArray(l.approfondimento) ? l.approfondimento.filter(function (x) { return x && typeof x === 'object' ? (txt(x.h) || txt(x.p)) : txt(x); }) : [];
     if (ap.length) {
-      h += '<details class="imp-more"><summary>Per saperne di più</summary>' + ap.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</details>';
+      h += '<details class="imp-more"><summary>Per saperne di più</summary>' + ap.map(function (x) {
+        if (x && typeof x === 'object') return (txt(x.h) ? '<h4>' + esc(x.h) + '</h4>' : '') + (txt(x.p) ? '<p>' + esc(x.p) + '</p>' : '');
+        return '<p>' + esc(x) + '</p>';
+      }).join('') + '</details>';
     }
     if (txt(l.fonte)) h += '<p class="small muted imp-fonte">' + esc(/^fonte/i.test(l.fonte) ? l.fonte : 'Fonte: ' + l.fonte) + '</p>';
     h += '<div><button class="chip" data-a="imp_utile" data-id="' + l.n + '" aria-pressed="' + (o.utile[l.n] ? 'true' : 'false') + '">Mi è utile</button></div>';
