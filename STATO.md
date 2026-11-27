@@ -14,14 +14,13 @@
 - Revisione finale del 26/11: nessun difetto; corrette due note (guardia su `S.impara.rip[n]` non oggetto in
   `imp_ripok`, tolte le regole CSS `.schede` inutili).
 
-- **Approfondimenti delle lezioni** (26/11, NON ancora committati né pubblicati): in tutte le 60 lezioni
+- **Approfondimenti delle lezioni** (commit 4b0b19c, pubblicati su Pages il 27/11, sw v14 online): in tutte le 60 lezioni
   `approfondimento` è un array di 4-6 `{h, p}` (284-442 parole), scritto dalle fonti in `Dev\Fonti\ADHD`;
   `impara.js` mostra `h` come `<h4>`, `.imp-more h4` in styles.css, cache `un-passo-v14`, campi `fonte` completati.
   Revisione finale fatta, correzioni applicate. Gli esempi quotidiani sono scene inventate (illustrano le fonti).
 
 ## Prossimo passo
-0. Col sì dell'utente: commit (escluso `71n0EUBhHZL.jpg`) e push su main → Pages.
-1. Su iPhone: aprire Impara, leggere una lezione, impostare l'ora del promemoria, provare il parcheggio nel timer.
+1. Su iPhone (chiudere e riaprire l'app per prendere la v14): aprire Impara, leggere una lezione, impostare l'ora del promemoria, provare il parcheggio nel timer.
 2. Ancora da provare su iPhone: promemoria (Attiva → Avviso di prova) e stile Disco.
 
 ## Dubbi aperti
