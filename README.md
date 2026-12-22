@@ -21,7 +21,7 @@ App web (PWA) per aiutare un'adulta con ADHD a passare dall'intenzione all'azion
 2. Condividi, Aggiungi alla schermata Home. Va installata così: i promemoria funzionano solo dall'app sulla Home, e Safari cancella i dati dei siti non installati dopo circa 7 giorni di inattività.
 3. Apri Un passo dalla Home, poi Altro, Impostazioni, Promemoria, «Attiva i promemoria su questo iPhone» e consenti le notifiche. Con «Invia un avviso di prova» controlli che arrivino.
 
-Se dopo aver modificato manifest o meta (`apple-mobile-web-app-status-bar-style`, icone) l'aspetto non cambia, togli l'app dalla Home e aggiungila di nuovo.
+Le modifiche a manifest, icone e meta (`apple-mobile-web-app-status-bar-style`) valgono solo per le installazioni nuove. **Non togliere l'app dalla Home per vederle**: su iOS si cancellano tutti i dati. Se reinstallare è proprio necessario, prima fai il backup in Altro, Per la visita e backup, e controlla che il file si ricarichi.
 
 ## Promemoria (Web Push)
 
